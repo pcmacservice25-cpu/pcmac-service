@@ -578,3 +578,196 @@ button,input,select,textarea{font:inherit}
 @media (max-width:639px){
   .footer{padding-bottom:96px}
 }
+
+/* ============================================================
+   ADOBE CREATIVE CLOUD
+   ============================================================ */
+.adobe{padding:48px 0 0; background:#fff}
+.adobe-card{
+  position:relative; overflow:hidden; border-radius:26px;
+  background:#050505; color:#fff; text-align:center;
+  padding:46px 28px 40px; border:1px solid #1f1f1f;
+  box-shadow:0 30px 80px rgba(0,0,0,.16);
+}
+.adobe-card::before{
+  content:""; position:absolute; top:0; left:0; right:0; height:4px;
+  background:linear-gradient(90deg,#ff0000,#ff7a00,#ffd400,#00c853,#00b0ff,#7c4dff);
+  opacity:.85;
+}
+.adobe-glow{
+  position:absolute; inset:0; pointer-events:none;
+  background:
+    radial-gradient(620px 320px at 50% 0%, rgba(255,0,0,.22), transparent 65%),
+    radial-gradient(520px 300px at 92% 100%, rgba(255,120,0,.12), transparent 70%);
+}
+.adobe-content{position:relative; z-index:1; max-width:920px; margin:0 auto}
+.adobe-badge{
+  display:inline-flex; align-items:center; gap:8px; padding:8px 14px;
+  border-radius:999px; border:1px solid rgba(255,255,255,.18);
+  background:rgba(255,255,255,.04); color:#d2d2d7;
+  font-size:11px; font-weight:600; letter-spacing:.12em; text-transform:uppercase;
+}
+.adobe-badge .dot{
+  width:7px; height:7px; border-radius:50%; background:var(--red);
+  animation:officeDot 2s ease-out infinite;
+}
+.adobe-title{
+  margin:18px 0 0; display:flex; flex-wrap:wrap; justify-content:center;
+  gap:0 18px; font-size:clamp(54px,9vw,108px); line-height:.88;
+  letter-spacing:-.055em; font-weight:700;
+}
+.adobe-title span{
+  background:linear-gradient(90deg,#fff,#ffd6d6,#fff);
+  background-size:220% 100%;
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+  animation:officeShine 6s linear infinite;
+}
+.adobe-title em{
+  font-style:normal; color:var(--red);
+  text-shadow:0 0 28px rgba(227,6,19,.28);
+  animation:officePulse 3.5s ease-in-out infinite;
+}
+.adobe-sub{
+  max-width:680px; margin:18px auto 0; color:#a1a1a6;
+  font-size:14px; line-height:1.7;
+}
+.adobe-sub strong{color:#fff}
+.adobe-apps{
+  display:flex; flex-wrap:wrap; justify-content:center; gap:16px;
+  max-width:720px; margin:30px auto 0;
+}
+.adobe-app{
+  width:72px; display:flex; flex-direction:column; align-items:center; gap:6px;
+  animation:appFloat 5s ease-in-out infinite;
+}
+.adobe-app:nth-child(2){animation-delay:.25s}
+.adobe-app:nth-child(3){animation-delay:.5s}
+.adobe-app:nth-child(4){animation-delay:.15s}
+.adobe-app:nth-child(5){animation-delay:.65s}
+.adobe-app:nth-child(6){animation-delay:.4s}
+.adobe-app:nth-child(7){animation-delay:.8s}
+.adobe-app span{
+  width:56px; height:56px; border-radius:13px;
+  display:grid; place-items:center;
+  font-size:20px; font-weight:700;
+  border:1px solid rgba(255,255,255,.12);
+  box-shadow:0 8px 20px rgba(0,0,0,.30);
+}
+.adobe-app small{font-size:8.5px; color:#86868b; letter-spacing:.02em}
+.adobe-app.ps span{background:#001E36; color:#31A8FF}
+.adobe-app.ai span{background:#330000; color:#FF9A00}
+.adobe-app.id span{background:#49021F; color:#FF3366}
+.adobe-app.pr span{background:#00005B; color:#9999FF}
+.adobe-app.ae span{background:#2A0A4A; color:#C9A7FF}
+.adobe-app.lr span{background:#001E36; color:#31A8FF}
+.adobe-app.ac span{background:#B30B00; color:#FFD6D6}
+.adobe-actions{display:flex; flex-wrap:wrap; justify-content:center; gap:12px; margin-top:30px}
+.adobe-actions .btn{padding:12px 20px; font-size:13px}
+
+@media (max-width:639px){
+  .adobe{padding:32px 0 0}
+  .adobe-card{padding:34px 18px 30px; border-radius:20px}
+  .adobe-title{gap:0 10px; font-size:clamp(46px,14vw,72px)}
+  .adobe-sub{font-size:13px}
+  .adobe-apps{max-width:300px; gap:12px 8px; margin-top:24px}
+  .adobe-app{width:62px}
+  .adobe-app span{width:48px; height:48px; font-size:17px; border-radius:11px}
+  .adobe-actions{flex-direction:column}
+  .adobe-actions .btn{width:100%}
+}
+
+/* Adobe XD y lista extra */
+.adobe-app.xd span{background:#2E001F; color:#FF61F6}
+.adobe-extra{
+  max-width:760px; margin:18px auto 0; color:#86868b;
+  font-size:10.5px; line-height:1.7;
+}
+
+/* ============================================================
+   SOFTWARE DJ: SERATO & REKORDBOX
+   ============================================================ */
+.dj{
+  position:relative; overflow:hidden; background:#000; color:#fff;
+  padding:82px 0; text-align:center;
+}
+.dj-glow{
+  position:absolute; inset:0; pointer-events:none;
+  background:
+    radial-gradient(500px 300px at 18% 28%, rgba(227,6,19,.22), transparent 65%),
+    radial-gradient(520px 320px at 82% 72%, rgba(42,184,255,.18), transparent 65%);
+}
+.dj-inner{position:relative; z-index:1; max-width:900px; margin:0 auto}
+.dj-badge{
+  display:inline-flex; align-items:center; gap:8px; padding:8px 14px;
+  border-radius:999px; border:1px solid rgba(255,255,255,.18);
+  background:rgba(255,255,255,.04); color:#d2d2d7;
+  font-size:11px; font-weight:600; letter-spacing:.12em; text-transform:uppercase;
+}
+.dj-badge .dot{
+  width:7px; height:7px; border-radius:50%; background:var(--red);
+  animation:officeDot 2s ease-out infinite;
+}
+.dj-title{
+  margin:18px 0 0; display:flex; flex-wrap:wrap; justify-content:center;
+  gap:0 16px; font-size:clamp(46px,8vw,96px); line-height:.9;
+  letter-spacing:-.05em; font-weight:700;
+}
+.dj-title span{
+  background:linear-gradient(90deg,#fff,#ffd6d6,#fff);
+  background-size:220% 100%;
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+  animation:officeShine 6s linear infinite;
+}
+.dj-title em{
+  font-style:normal; color:#2ab8ff;
+  text-shadow:0 0 28px rgba(42,184,255,.30);
+  animation:djPulse 3.5s ease-in-out infinite;
+}
+@keyframes djPulse{
+  0%,100%{text-shadow:0 0 24px rgba(42,184,255,.18)}
+  50%{text-shadow:0 0 60px rgba(42,184,255,.52)}
+}
+.dj-sub{max-width:680px; margin:18px auto 0; color:#a1a1a6; font-size:14px; line-height:1.7}
+.dj-sub strong{color:#fff}
+.dj-apps{display:flex; justify-content:center; gap:44px; margin-top:30px}
+.dj-app{
+  display:flex; flex-direction:column; align-items:center; gap:8px;
+  animation:appFloat 5s ease-in-out infinite;
+}
+.dj-app:nth-child(2){animation-delay:.6s}
+.dj-app span{
+  width:90px; height:90px; border-radius:22px;
+  display:grid; place-items:center;
+  font-size:38px; font-weight:800;
+  border:1px solid rgba(255,255,255,.16); background:#111;
+}
+.dj-app.serato span{
+  color:#fff; border-color:rgba(227,6,19,.7);
+  box-shadow:0 0 30px rgba(227,6,19,.18);
+}
+.dj-app.rekordbox span{
+  color:#2ab8ff; border-color:rgba(42,184,255,.7);
+  box-shadow:0 0 30px rgba(42,184,255,.18);
+}
+.dj-app small{font-size:10px; color:#86868b}
+.dj-versions{
+  display:flex; flex-wrap:wrap; justify-content:center; gap:8px;
+  max-width:760px; margin:24px auto 0;
+}
+.dj-versions span{
+  padding:6px 11px; border-radius:999px;
+  border:1px solid rgba(255,255,255,.16); background:rgba(255,255,255,.04);
+  color:#a1a1a6; font-size:10px; font-weight:600;
+}
+.dj-extra{margin:14px 0 0; color:#86868b; font-size:11px}
+.dj-actions{display:flex; flex-wrap:wrap; justify-content:center; gap:12px; margin-top:26px}
+.dj-actions .btn{padding:12px 20px; font-size:13px}
+
+@media (max-width:639px){
+  .dj{padding:64px 0}
+  .dj-title{gap:0 8px; font-size:clamp(40px,12vw,60px)}
+  .dj-apps{gap:28px}
+  .dj-app span{width:76px; height:76px; border-radius:18px; font-size:32px}
+  .dj-actions{flex-direction:column}
+  .dj-actions .btn{width:100%}
+}
