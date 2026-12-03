@@ -61,7 +61,7 @@ PC Mac Service es tu servicio técnico especializado en Apple y computadores en 
 **Correo:** pcmacservice25@gmail.com  
 **Teléfono / WhatsApp:** +57 312 848 3775  
 **Dirección:** Cra. 48 #37 Sur-54, Zona 8, Envigado, Antioquia  
-**Sitio web:** https://bullwingsalitashot-droid.github.io/pcmac-service/
+**Sitio web:** https://pcmacservice25-cpu.github.io/pcmac-service/
 
 **Servicios sugeridos:**
 - Reparación de iPhone
@@ -92,11 +92,11 @@ Cambiar el nombre no borra las reseñas antiguas. Si creas un perfil nuevo en la
 5. Pide reseñas a clientes satisfechos (QR en el mostrador).
 6. Publica fotos y novedades cada semana.
 
-**Si es una empresa nueva:** crea el perfil nuevo, verifica la dirección y marca el anterior como “Cerrado permanentemente” o “Mudado”. No dejes dos perfiles activos en la misma dirección.
+**Si es una empresa nueva:** crea el perfil nuevo en la misma dirección, verifica el perfil y marca el anterior como “Cerrado permanentemente” o “Mudado”. No dejes dos perfiles activos en la misma dirección.
 
 **No hagas:** comprar reseñas, crear perfiles duplicados o ignorar las reseñas negativas.
 
 ---
 
 ## Nota importante
-En los posts antiguos de Instagram aparecen los números **304 520 2976** y **323 343 8053**. El número oficial ahora es **312 848 3775**. Actualiza la bio, los posts fijados y Google para evitar confusión.
+El número oficial de WhatsApp es **312 848 3775**. Actualízalo en la bio de Instagram, los posts fijados y Google Business Profile para evitar confusión.
