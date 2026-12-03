@@ -1,7 +1,7 @@
 # PC Mac Service — Descripciones y datos
 
 ## Link público
-- Web: https://bullwingsalitashot-droid.github.io/pcmac-service/
+- Web: https://pcmacservice25-cpu.github.io/pcmac-service/
 - Link corto para redes: https://is.gd/pcmacservice
 
 ## WhatsApp Business
