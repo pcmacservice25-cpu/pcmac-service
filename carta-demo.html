@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La Esquina de las Arepas — Carta digital (ejemplo)</title>
+<style>
+  :root{
+    --bg:#0e1412; --card:#18231d; --card2:#1f2d25; --line:#2a3b32;
+    --green:#25d366; --green-dark:#128c4a; --gold:#fbbf24; --text:#f3f7f4; --muted:#9db3a6;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+  header{position:sticky;top:0;z-index:5;background:rgba(14,20,18,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:14px 18px;display:flex;align-items:center;gap:12px}
+  .logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,var(--green),var(--green-dark));display:flex;align-items:center;justify-content:center;font-size:22px}
+  .brand b{display:block;font-size:17px;letter-spacing:.2px}
+  .brand span{display:block;font-size:11px;color:var(--muted);margin-top:2px}
+  .demo{margin-left:auto;font-size:10px;color:var(--gold);border:1px solid var(--gold);border-radius:99px;padding:4px 9px;text-transform:uppercase;letter-spacing:1px}
+  .hero{padding:26px 18px 8px}
+  .hero h1{margin:0;font-size:26px;line-height:1.15}
+  .hero p{margin:8px 0 0;color:var(--muted);font-size:14px}
+  .chips{display:flex;gap:8px;overflow-x:auto;padding:14px 18px;scrollbar-width:none}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{white-space:nowrap;background:var(--card);border:1px solid var(--line);color:var(--muted);border-radius:99px;padding:9px 15px;font-size:13px;cursor:pointer}
+  .chip.act{background:var(--green);border-color:var(--green);color:#062414;font-weight:700}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;padding:6px 18px 110px}
+  .item{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:8px}
+  .emoji{height:64px;border-radius:12px;background:var(--card2);display:flex;align-items:center;justify-content:center;font-size:34px}
+  .item h3{margin:0;font-size:14px;line-height:1.25}
+  .item small{color:var(--muted);font-size:11px;line-height:1.35;min-height:30px}
+  .row{display:flex;align-items:center;justify-content:space-between;margin-top:2px}
+  .price{color:var(--gold);font-weight:800;font-size:15px}
+  .add{background:var(--green);color:#062414;border:0;border-radius:10px;width:32px;height:32px;font-size:20px;font-weight:800;cursor:pointer;line-height:1}
+  .add:active{transform:scale(.92)}
+  .bar{position:fixed;left:0;right:0;bottom:0;z-index:6;padding:12px 18px calc(12px + env(safe-area-inset-bottom));background:rgba(14,20,18,.95);backdrop-filter:blur(12px);border-top:1px solid var(--line);display:flex;gap:12px;align-items:center}
+  .total{margin-right:auto}
+  .total b{display:block;font-size:17px;color:var(--gold)}
+  .total small{color:var(--muted);font-size:11px}
+  .wa{background:var(--green);color:#062414;border:0;border-radius:14px;padding:14px 16px;font-weight:800;font-size:13px;cursor:pointer;display:flex;align-items:center;gap:8px;text-decoration:none}
+  .cap{background:transparent;color:var(--muted);border:1px solid var(--line);border-radius:14px;padding:14px;font-weight:700;cursor:pointer}
+  footer{padding:20px 18px 130px;color:var(--muted);font-size:12px;text-align:center;line-height:1.7}
+  .overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:9;display:none}
+  .sheet{position:fixed;left:0;right:0;bottom:0;z-index:10;background:var(--card);border-radius:22px 22px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom));transform:translateY(110%);transition:transform .25s;max-height:80vh;overflow:auto}
+  .sheet.on{transform:translateY(0)}
+  .overlay.on{display:block}
+  .sheet h2{margin:0 0 14px;font-size:18px}
+  .li{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+  .li div{flex:1}
+  .li b{font-size:13px;display:block}
+  .li span{color:var(--muted);font-size:12px}
+  .qty{display:flex;align-items:center;gap:10px}
+  .qty button{width:28px;height:28px;border-radius:8px;border:1px solid var(--line);background:var(--card2);color:var(--text);font-size:16px;cursor:pointer}
+  .close{background:none;border:0;color:var(--muted);font-size:22px;float:right;cursor:pointer}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">🌮</div>
+  <div class="brand"><b>La Esquina de las Arepas</b><span>Carta digital · Pedidos por WhatsApp</span></div>
+  <div class="demo">Vista previa</div>
+</header>
+
+<div class="hero">
+  <h1>El sabor de siempre,<br>ahora en tu celular.</h1>
+  <p>Escoge, arma tu pedido y envíalo directo a nuestro WhatsApp. Sin comisiones, sin apps.</p>
+</div>
+
+<div class="chips" id="chips"></div>
+<div class="grid" id="grid"></div>
+
+<div class="bar">
+  <div class="total"><b id="total">$ 0</b><small id="count">0 productos</small></div>
+  <button class="cap" id="ver">Ver pedido</button>
+  <a class="wa" id="wa" href="#"><span>🟢</span> Pedir por WhatsApp</a>
+</div>
+
+<div class="overlay" id="ov"></div>
+<div class="sheet" id="sheet">
+  <button class="close" id="close">✕</button>
+  <h2>Tu pedido</h2>
+  <div id="list"></div>
+  <a class="wa" id="wa2" href="#" style="justify-content:center;margin-top:16px">Enviar pedido por WhatsApp</a>
+</div>
+
+<footer>Escanea el QR de la mesa o comparte este link · Av. Siempre 123 · 8:00 a.m. – 8:00 p.m.</footer>
+
+<script>
+const NEGOCIO = {
+  nombre: "La Esquina de las Arepas",
+  whatsapp: "573001234567"
+};
+const PRODUCTOS = [
+  { cat:"Arepas", emoji:"🥚", nombre:"Arepa de huevo", desc:"Huevo, carne desmechada y limón", precio:8000 },
+  { cat:"Arepas", emoji:"🧀", nombre:"Arepa con queso", desc:"Queso campesino derretido", precio:7000 },
+  { cat:"Arepas", emoji:"🥑", nombre:"Arepa reina pepiada", desc:"Pollo, aguacate y mayonesa", precio:9000 },
+  { cat:"Combos", emoji:"🍳", nombre:"Combo desayuno", desc:"Arepa + huevo + café con leche", precio:15000 },
+  { cat:"Combos", emoji:"🥤", nombre:"Combo arepa + jugo", desc:"Arepa a elegir + jugo natural", precio:11000 },
+  { cat:"Bebidas", emoji:"🍹", nombre:"Jugo de lulo", desc:"Natural, sin azúcar añadida", precio:5000 },
+  { cat:"Bebidas", emoji:"☕", nombre:"Café con leche", desc:"Taza grande", precio:4500 },
+  { cat:"Postres", emoji:"🍰", nombre:"Torta de mil hojas", desc:"Porción casera", precio:7500 }
+];
+const money = n => "$ " + new Intl.NumberFormat("es-CO").format(n);
+const carrito = {};
+let catActual = "Todos";
+const cats = ["Todos", ...new Set(PRODUCTOS.map(p => p.cat))];
+document.getElementById("chips").innerHTML = cats.map(c =>
+  `<button class="chip ${c===catActual?'act':''}" data-c="${c}">${c}</button>`).join("");
+document.querySelectorAll(".chip").forEach(b => b.onclick = () => {
+  catActual = b.dataset.c;
+  document.querySelectorAll(".chip").forEach(x => x.classList.toggle("act", x===b));
+  pintar();
+});
+function pintar(){
+  const items = PRODUCTOS.filter(p => catActual==="Todos" || p.cat===catActual);
+  document.getElementById("grid").innerHTML = items.map(p => `
+    <div class="item">
+      <div class="emoji">${p.emoji}</div>
+      <h3>${p.nombre}</h3>
+      <small>${p.desc}</small>
+      <div class="row">
+        <span class="price">${money(p.precio)}</span>
+        <button class="add" data-i="${PRODUCTOS.indexOf(p)}">+</button>
+      </div>
+    </div>`).join("");
+  document.querySelectorAll(".add").forEach(b => b.onclick = () => {
+    const i = +b.dataset.i;
+    carrito[i] = (carrito[i]||0)+1;
+    actualizar();
+  });
+}
+function actualizar(){
+  let total=0, count=0, lineas=[];
+  Object.keys(carrito).forEach(i=>{
+    const p=PRODUCTOS[i], q=carrito[i];
+    total += p.precio*q; count += q;
+    lineas.push(`${q} x ${p.nombre} — ${money(p.precio*q)}`);
+  });
+  document.getElementById("total").textContent = money(total);
+  document.getElementById("count").textContent = count+" producto"+(count===1?"":"s");
+  const msg = count ? `Hola ${NEGOCIO.nombre}, quiero pedir:\n\n${lineas.join("\n")}\n\nTotal: ${money(total)}` : `Hola ${NEGOCIO.nombre}`;
+  const url = `https://wa.me/${NEGOCIO.whatsapp}?text=${encodeURIComponent(msg)}`;
+  document.getElementById("wa").href = url;
+  document.getElementById("wa2").href = url;
+  document.getElementById("list").innerHTML = count
+    ? lineas.map((l,i)=>`<div class="li"><div><b>${l.split(" — ")[0]}</b><span>${l.split(" — ")[1]}</span></div><div class="qty"><button data-m="${i}">−</button><b>${Object.values(carrito)[i]}</b><button data-p="${i}">+</button></div></div>`).join("")
+    : `<p style="color:var(--muted)">Aún no agregas productos.</p>`;
+  document.querySelectorAll("[data-m],[data-p]").forEach(b=>b.onclick=()=>{
+    const keys=Object.keys(carrito), i=+(b.dataset.m ?? b.dataset.p), k=keys[i];
+    if(b.dataset.m!==undefined){ carrito[k]--; if(carrito[k]<=0) delete carrito[k]; }
+    else carrito[k]++;
+    actualizar();
+  });
+}
+const ov=document.getElementById("ov"), sheet=document.getElementById("sheet");
+document.getElementById("ver").onclick=()=>{ov.classList.add("on");sheet.classList.add("on")};
+document.getElementById("close").onclick=()=>{ov.classList.remove("on");sheet.classList.remove("on")};
+ov.onclick=()=>{ov.classList.remove("on");sheet.classList.remove("on")};
+pintar(); actualizar();
+</script>
+</body>
+</html>
